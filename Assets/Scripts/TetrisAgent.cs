@@ -14,11 +14,11 @@ public class TetrisAgent : Agent
     [SerializeField] private float survivalRewardPerSecond = 0.001f;
     
     [Header("Line Clear Rewards")]
-    [SerializeField] private float singleLineReward = 0.5f;
-    [SerializeField] private float doubleLineReward = 1.5f;
-    [SerializeField] private float tripleLineReward = 3.0f;
-    [SerializeField] private float tetrisReward = 5.0f;
-    
+    [SerializeField] private float singleLineReward = 2.0f;
+    [SerializeField] private float doubleLineReward = 5.0f;
+    [SerializeField] private float tripleLineReward = 8.0f;
+    [SerializeField] private float tetrisReward = 12.0f;
+        
     [Header("Board Quality Penalties")]
     [Tooltip("Penalty applied for each row that the maximum stack height increases.")]
     [SerializeField] private float heightPenaltyPerRow = 0.02f;
@@ -28,7 +28,7 @@ public class TetrisAgent : Agent
 
     private int previousMaxHeight;
     private int previousHoleCount;
-
+    private int previousBumpiness;
     public override void Initialize()
     {
         if (gameController == null)
@@ -61,7 +61,7 @@ public class TetrisAgent : Agent
     ResetBoardQualityTracking();
 }
 
-    public override void CollectObservations(VectorSensor sensor)
+ public override void CollectObservations(VectorSensor sensor)
 {
     // 1. Board occupancy: 160 observations (8 x 20).
     for (int y = 0; y < Helper.HEIGHT; y++)
@@ -74,7 +74,31 @@ public class TetrisAgent : Agent
         }
     }
 
-    // 2. Current falling piece: 8 observations (4 squares x 2 coordinates).
+    // 2. Column heights: 8 observations.
+    for (int x = 0; x < Helper.WIDTH; x++)
+    {
+        int columnHeight = 0;
+
+        for (int y = Helper.HEIGHT - 1; y >= 0; y--)
+        {
+            if (gameController.IsCellOccupied(x, y))
+            {
+                columnHeight = y + 1;
+                break;
+            }
+        }
+
+        sensor.AddObservation(
+            (float)columnHeight / Helper.HEIGHT
+        );
+    }
+    // 3. Total number of holes: 1 observation.
+    int holeCount = CalculateHoleCount();
+    sensor.AddObservation(
+        (float)holeCount / (Helper.WIDTH * Helper.HEIGHT)
+    );
+
+    // 3. Current falling piece: 8 observations (4 squares x 2 coordinates).
     TetrisBlock currentBlock = gameController.GetCurrentBlock();
 
     if (currentBlock != null)
@@ -92,16 +116,19 @@ public class TetrisAgent : Agent
     {
         // Maintain a fixed observation count if no piece exists.
         for (int i = 0; i < 8; i++)
+        {
             sensor.AddObservation(0f);
+        }
     }
 
-    // 3. Next piece identity: 7 one-hot observations.
-    int nextBlock = gameController.GetNextBlock();
+    // 4. Next piece identity: one-hot observations.
+   // 4. Next piece identity: 7 one-hot observations.
+int nextBlock = gameController.GetNextBlockObservationIndex();
 
-    for (int i = 0; i < 5; i++)
-    {
-        sensor.AddObservation(nextBlock == i ? 1f : 0f);
-    }
+for (int i = 0; i < 7; i++)
+{
+    sensor.AddObservation(nextBlock == i ? 1f : 0f);
+}
 }
    public void NotifyGameOver()
 {
@@ -152,17 +179,19 @@ public class TetrisAgent : Agent
     }
     
     public void ResetBoardQualityTracking()
+{
+    if (gameController == null)
     {
-        if (gameController == null)
-        {
-            previousMaxHeight = 0;
-            previousHoleCount = 0;
-            return;
-        }
-
-        previousMaxHeight = CalculateMaxHeight();
-        previousHoleCount = CalculateHoleCount();
+        previousMaxHeight = 0;
+        previousHoleCount = 0;
+        previousBumpiness = 0;
+        return;
     }
+
+    previousMaxHeight = CalculateMaxHeight();
+    previousHoleCount = CalculateHoleCount();
+    previousBumpiness = CalculateBumpiness();
+}
     
     private int CalculateMaxHeight()
     {
@@ -206,28 +235,68 @@ public class TetrisAgent : Agent
 
         return holes;
     }
+    private int CalculateBumpiness()
+{
+    int bumpiness = 0;
+    int previousColumnHeight = -1;
+
+    for (int x = 0; x < Helper.WIDTH; x++)
+    {
+        int columnHeight = 0;
+
+        for (int y = Helper.HEIGHT - 1; y >= 0; y--)
+        {
+            if (gameController.IsCellOccupied(x, y))
+            {
+                columnHeight = y + 1;
+                break;
+            }
+        }
+
+        if (previousColumnHeight >= 0)
+        {
+            bumpiness += Mathf.Abs(columnHeight - previousColumnHeight);
+        }
+
+        previousColumnHeight = columnHeight;
+    }
+
+    return bumpiness;
+}
     
     public void EvaluateBoardQuality()
+{
+    if (gameController == null)
+        return;
+
+    int currentHeight = CalculateMaxHeight();
+    int currentHoles = CalculateHoleCount();
+
+    // Penalize increased height and reward reduced height.
+    int heightDifference = currentHeight - previousMaxHeight;
+
+    if (heightDifference != 0)
     {
-        if (gameController == null)
-            return;
-
-        int currentHeight = CalculateMaxHeight();
-        int currentHoles = CalculateHoleCount();
-
-        // Penalize only increases in the maximum stack height.
-        int heightIncrease = currentHeight - previousMaxHeight;
-
-        if (heightIncrease > 0)
-            AddReward(-heightIncrease * heightPenaltyPerRow);
-
-        // Penalize only holes newly created by this placement.
-        int newHoles = currentHoles - previousHoleCount;
-
-        if (newHoles > 0)
-            AddReward(-newHoles * holePenalty);
-
-        previousMaxHeight = currentHeight;
-        previousHoleCount = currentHoles;
+        AddReward(-heightDifference * heightPenaltyPerRow);
     }
+
+    // Penalize new holes and reward removed holes.
+    int holeDifference = currentHoles - previousHoleCount;
+
+    if (holeDifference != 0)
+    {
+        AddReward(-holeDifference * holePenalty);
+    }
+
+    // Penalize uneven columns and reward a flatter board.
+    int currentBumpiness = CalculateBumpiness();
+    int bumpinessDifference = currentBumpiness - previousBumpiness;
+
+    AddReward(-bumpinessDifference * 0.05f);
+
+    // Update previous board measurements.
+    previousMaxHeight = currentHeight;
+    previousHoleCount = currentHoles;
+    previousBumpiness = currentBumpiness;
+}
 }

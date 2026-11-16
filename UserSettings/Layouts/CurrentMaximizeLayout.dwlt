@@ -110,7 +110,7 @@ MonoBehaviour:
       width: 994.7999
       height: 369
     m_Scale: {x: 1.5408323, y: 1.5408323}
-    m_Translation: {x: 490.14624, y: 181.61537}
+    m_Translation: {x: 490.14624, y: 181.61539}
     m_MarginLeft: 0
     m_MarginRight: 0
     m_MarginTop: 0
@@ -118,7 +118,7 @@ MonoBehaviour:
     m_LastShownAreaInsideMargins:
       serializedVersion: 2
       x: -318.10486
-      y: -117.868355
+      y: -117.86837
       width: 645.62506
       height: 239.48096
     m_MinimalGUI: 1
@@ -251,11 +251,10 @@ MonoBehaviour:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
       m_SelectedIDs:
-      - m_Data: 40616
+      - m_Data: 39156
       m_LastClickedID:
-        m_Data: 40616
+        m_Data: 39156
       m_ExpandedIDs:
-      - m_Data: -1898
       - m_Data: -1370
       m_RenameOverlay:
         m_UserAcceptedRename: 0
@@ -950,7 +949,7 @@ MonoBehaviour:
   m_Position:
     m_Target: {x: 8.987425, y: 0.36004186, z: -0.22767274}
     speed: 2
-    m_Value: {x: 7.624804, y: 9.167837, z: -0.11576917}
+    m_Value: {x: 8.987425, y: 0.36004186, z: -0.22767274}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1002,7 +1001,7 @@ MonoBehaviour:
   m_Size:
     m_Target: 23.40999
     speed: 2
-    m_Value: 12.219645
+    m_Value: 23.40999
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1102,7 +1101,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: ConsoleWindow
+  m_Name: ProjectBrowser
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
@@ -1111,14 +1110,14 @@ MonoBehaviour:
     y: 416
     width: 1159.2
     height: 348.8
-  m_MinSize: {x: 101, y: 126}
-  m_MaxSize: {x: 4001, y: 4026}
-  m_ActualView: {fileID: 12}
+  m_MinSize: {x: 231, y: 276}
+  m_MaxSize: {x: 10001, y: 10026}
+  m_ActualView: {fileID: 11}
   m_Panes:
   - {fileID: 11}
   - {fileID: 12}
-  m_Selected: 1
-  m_LastSelected: 0
+  m_Selected: 0
+  m_LastSelected: 1
 --- !u!114 &11
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -1188,13 +1187,13 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs:
-    - m_Data: 39920
+    - m_Data: 39922
     m_LastClickedID:
-      m_Data: 39920
+      m_Data: 39922
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 39778
-    - m_Data: 39866
+    - m_Data: 39780
+    - m_Data: 39868
     - m_Data: 1000000000
     - m_Data: 2147483647
     m_RenameOverlay:
@@ -1229,7 +1228,7 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 39778
+    - m_Data: 39780
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1256,8 +1255,9 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: []
-    m_LastClickedInstanceID: 0
+    m_SelectedInstanceIDs:
+    - m_Data: 39156
+    m_LastClickedInstanceID: 39156
     m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs:
     - m_Data: 77262
