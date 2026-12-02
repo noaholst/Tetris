@@ -691,7 +691,7 @@ public class GameController : MonoBehaviour
 
         if (agent != null)
         {
-            agent.RewardSurvivalTime(fixedDeltaTime);
+            //agent.RewardSurvivalTime(fixedDeltaTime);
         }   
         UpdateLevel();
 
@@ -1243,6 +1243,8 @@ public class GameController : MonoBehaviour
                 deletingRow.Add(y);
             }
         }
+        agent.EvaluateRowProgress();
+
 
         if (deletingRow.Count == 0)
         {
@@ -1525,6 +1527,7 @@ public class GameController : MonoBehaviour
         // Evaluate height and holes after the board has been compacted.
         TetrisAgent agent = GetComponent<TetrisAgent>();
         if (agent != null)
+            agent.ResetRowProgressTracking();
             agent.EvaluateBoardQuality();
     }
 

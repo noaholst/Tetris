@@ -22,10 +22,15 @@ public class TetrisAgent : Agent
     [Header("Board Quality Penalties")]
     [Tooltip("Penalty applied for each row that the maximum stack height increases.")]
     [SerializeField] private float heightPenaltyPerRow = 0.02f;
+    [Tooltip("Penalty applied for uneveness of the board.")]
+    [SerializeField] private float bumpinessPenalty = 0.02f;
 
     [Tooltip("Penalty applied for each newly created hole.")]
     [SerializeField] private float holePenalty = 0.2f;
 
+    [Header("Row Progress Reward")]
+    [SerializeField] private float rowProgressReward = 0.5f;
+    
     private int previousMaxHeight;
     private int previousHoleCount;
     private int previousBumpiness;
@@ -78,7 +83,7 @@ public class TetrisAgent : Agent
     for (int x = 0; x < Helper.WIDTH; x++)
     {
         int columnHeight = 0;
-
+    
         for (int y = Helper.HEIGHT - 1; y >= 0; y--)
         {
             if (gameController.IsCellOccupied(x, y))
@@ -120,7 +125,7 @@ public class TetrisAgent : Agent
             sensor.AddObservation(0f);
         }
     }
-
+/*
     // 4. Next piece identity: one-hot observations.
    // 4. Next piece identity: 7 one-hot observations.
 int nextBlock = gameController.GetNextBlockObservationIndex();
@@ -128,7 +133,7 @@ int nextBlock = gameController.GetNextBlockObservationIndex();
 for (int i = 0; i < 7; i++)
 {
     sensor.AddObservation(nextBlock == i ? 1f : 0f);
-}
+}*/
 }
    public void NotifyGameOver()
 {
@@ -188,11 +193,13 @@ for (int i = 0; i < 7; i++)
         return;
     }
 
-    previousMaxHeight = CalculateMaxHeight();
+    //previousMaxHeight = CalculateMaxHeight();
+    previousMaxHeight = CalculateAggregateHeight();
     previousHoleCount = CalculateHoleCount();
     previousBumpiness = CalculateBumpiness();
+    previousRowProgress = CalculateRowProgress();
 }
-    
+    /*
     private int CalculateMaxHeight()
     {
         int maxHeight = 0;
@@ -210,6 +217,25 @@ for (int i = 0; i < 7; i++)
         }
 
         return maxHeight;
+    }*/
+    
+    private int CalculateAggregateHeight()
+    {
+        int totalHeight = 0;
+
+        for (int x = 0; x < Helper.WIDTH; x++)
+        {
+            for (int y = Helper.HEIGHT - 1; y >= 0; y--)
+            {
+                if (gameController.IsCellOccupied(x, y))
+                {
+                    totalHeight += y + 1;
+                    break;
+                }
+            }
+        }
+
+        return totalHeight;
     }
     
     private int CalculateHoleCount()
@@ -269,7 +295,8 @@ for (int i = 0; i < 7; i++)
     if (gameController == null)
         return;
 
-    int currentHeight = CalculateMaxHeight();
+    //int currentHeight = CalculateMaxHeight();
+    int currentHeight = CalculateAggregateHeight();
     int currentHoles = CalculateHoleCount();
 
     // Penalize increased height and reward reduced height.
@@ -292,11 +319,57 @@ for (int i = 0; i < 7; i++)
     int currentBumpiness = CalculateBumpiness();
     int bumpinessDifference = currentBumpiness - previousBumpiness;
 
-    AddReward(-bumpinessDifference * 0.05f);
+    AddReward(-bumpinessDifference * bumpinessPenalty);
 
     // Update previous board measurements.
     previousMaxHeight = currentHeight;
     previousHoleCount = currentHoles;
     previousBumpiness = currentBumpiness;
 }
+    private float previousRowProgress;
+
+    private float CalculateRowProgress()
+    {
+        float progress = 0f;
+
+        for (int y = 0; y < Helper.HEIGHT; y++)
+        {
+            int occupied = 0;
+
+            for (int x = 0; x < Helper.WIDTH; x++)
+            {
+                if (gameController.IsCellOccupied(x, y))
+                    occupied++;
+            }
+
+            float rowRatio = (float)occupied / Helper.WIDTH;
+            progress += rowRatio * rowRatio;
+        }
+
+        return progress;
+    }
+
+    public void ResetRowProgressTracking()
+    {
+        if (gameController == null)
+        {
+            previousRowProgress = 0f;
+            return;
+        }
+
+        previousRowProgress = CalculateRowProgress();
+    }
+
+    public void EvaluateRowProgress()
+    {
+        if (gameController == null)
+            return;
+
+        float currentProgress = CalculateRowProgress();
+        float difference = currentProgress - previousRowProgress;
+
+        AddReward(difference * rowProgressReward);
+
+        previousRowProgress = currentProgress;
+    }
 }
