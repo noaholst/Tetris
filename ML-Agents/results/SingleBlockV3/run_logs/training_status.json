@@ -1,0 +1,47 @@
+{
+    "Single Block V3": {
+        "checkpoints": [
+            {
+                "steps": 499977,
+                "file_path": "results\\SingleBlockV3\\Single Block V3\\Single Block V3-499977.onnx",
+                "reward": -7.522500745952129,
+                "creation_time": 1795173627.7336268,
+                "auxillary_file_paths": [
+                    "results\\SingleBlockV3\\Single Block V3\\Single Block V3-499977.pt"
+                ]
+            },
+            {
+                "steps": 999945,
+                "file_path": "results\\SingleBlockV3\\Single Block V3\\Single Block V3-999945.onnx",
+                "reward": null,
+                "creation_time": 1795175385.4653056,
+                "auxillary_file_paths": [
+                    "results\\SingleBlockV3\\Single Block V3\\Single Block V3-999945.pt"
+                ]
+            },
+            {
+                "steps": 1469364,
+                "file_path": "results\\SingleBlockV3\\Single Block V3\\Single Block V3-1469364.onnx",
+                "reward": 34.8475002720952,
+                "creation_time": 1795177556.489851,
+                "auxillary_file_paths": [
+                    "results\\SingleBlockV3\\Single Block V3\\Single Block V3-1469364.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 1469364,
+            "file_path": "results\\SingleBlockV3\\Single Block V3.onnx",
+            "reward": 34.8475002720952,
+            "creation_time": 1795177556.489851,
+            "auxillary_file_paths": [
+                "results\\SingleBlockV3\\Single Block V3\\Single Block V3-1469364.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

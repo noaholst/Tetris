@@ -232,6 +232,8 @@ public class GameController : MonoBehaviour
     public const int ACTION_SOFT_DROP = 4;
     public const int ACTION_HARD_DROP = 5;
 
+    public const int ROTATIONS_PER_PIECE = 4;
+
 
     // ============================================================
     // START
@@ -748,6 +750,199 @@ public class GameController : MonoBehaviour
         previousSpaceInput = space;
         previousPInput = p;
     }
+    
+    // ============================================================
+// RL ACTION: PLACEMENT
+// ============================================================
+
+public void ApplyPlacementAction(int targetColumn, int rotation)
+{
+    if (!CanAcceptAction())
+        return;
+
+    if (rotation < 0 || rotation >= ROTATIONS_PER_PIECE)
+        return;
+
+    if (targetColumn < 0 || targetColumn >= Helper.WIDTH)
+        return;
+
+    Vector3 originalPosition = currBlock.transform.position;
+    Quaternion originalRotation = currBlock.transform.rotation;
+
+    // First, try the exact placement selected by the AI.
+    if (!TrySetPlacement(
+        targetColumn,
+        rotation,
+        originalPosition,
+        originalRotation))
+    {
+        // The selected position might be occupied or outside
+        // the board after rotation.
+        //
+        // Search for the nearest valid column using the
+        // same rotation.
+
+        bool foundPlacement = false;
+
+        for (int offset = 1; offset < Helper.WIDTH; offset++)
+        {
+            int leftColumn = targetColumn - offset;
+            int rightColumn = targetColumn + offset;
+
+            if (leftColumn >= 0 &&
+                TrySetPlacement(
+                    leftColumn,
+                    rotation,
+                    originalPosition,
+                    originalRotation))
+            {
+                foundPlacement = true;
+                break;
+            }
+
+            if (rightColumn < Helper.WIDTH &&
+                TrySetPlacement(
+                    rightColumn,
+                    rotation,
+                    originalPosition,
+                    originalRotation))
+            {
+                foundPlacement = true;
+                break;
+            }
+        }
+        /*
+        if (!foundPlacement)
+        {
+            // No valid placement exists for this rotation.
+            // Restore the original piece and end the game.
+            currBlock.transform.position = originalPosition;
+            currBlock.transform.rotation = originalRotation;
+
+            GameOver();
+            return;
+        }*/
+        if (!foundPlacement)
+        {
+            // Try the remaining rotations.
+            for (int rotationOffset = 1;
+                 rotationOffset < ROTATIONS_PER_PIECE;
+                 rotationOffset++)
+            {
+                int alternativeRotation =
+                    (rotation + rotationOffset) % ROTATIONS_PER_PIECE;
+
+                for (int column = 0;
+                     column < Helper.WIDTH;
+                     column++)
+                {
+                    if (TrySetPlacement(
+                            column,
+                            alternativeRotation,
+                            originalPosition,
+                            originalRotation))
+                    {
+                        foundPlacement = true;
+                        break;
+                    }
+                }
+
+                if (foundPlacement)
+                    break;
+            }
+        }
+
+        if (!foundPlacement)
+        {
+            currBlock.transform.position = originalPosition;
+            currBlock.transform.rotation = originalRotation;
+
+            GameOver();
+            return;
+        }
+
+        // Small penalty for selecting an invalid placement.
+        TetrisAgent agent = GetComponent<TetrisAgent>();
+
+        if (agent != null)
+            agent.AddReward(-0.05f);
+    }
+
+    // Update the ghost to match the final placement.
+    if (ghostBlock != null)
+    {
+        ghostBlock.transform.rotation = currBlock.transform.rotation;
+
+        ghostBlock.transform.position = GhostPosition(
+            currBlock.transform.position
+        );
+    }
+
+    // Immediately drop and lock the piece.
+    HardDrop();
+}
+
+
+// ============================================================
+// TRY PLACING PIECE
+// ============================================================
+
+private bool TrySetPlacement(
+    int targetColumn,
+    int rotation,
+    Vector3 originalPosition,
+    Quaternion originalRotation)
+{
+    Transform blockTransform = currBlock.transform;
+
+    // Always start from the original orientation.
+    blockTransform.position = originalPosition;
+    blockTransform.rotation = originalRotation;
+
+    // Apply the requested rotation.
+    for (int i = 0; i < rotation; i++)
+    {
+        Vector3 pivot = blockTransform.TransformPoint(
+            currBlock.rotationPoint
+        );
+
+        blockTransform.RotateAround(
+            pivot,
+            Vector3.forward,
+            90f
+        );
+    }
+
+    // Find the leftmost occupied X coordinate.
+    float minX = float.MaxValue;
+
+    foreach (Transform child in blockTransform)
+    {
+        minX = Mathf.Min(minX, child.position.x);
+    }
+
+    if (minX == float.MaxValue)
+        return false;
+
+    // Move the piece so its leftmost block occupies
+    // the selected column.
+    float horizontalOffset =
+        targetColumn - Mathf.RoundToInt(minX);
+
+    blockTransform.position +=
+        Vector3.right * horizontalOffset;
+
+    // Check whether the resulting position is valid.
+    if (!ValidMove(blockTransform))
+    {
+        blockTransform.position = originalPosition;
+        blockTransform.rotation = originalRotation;
+
+        return false;
+    }
+
+    return true;
+}
 
 
     // ============================================================
@@ -1628,6 +1823,14 @@ public class GameController : MonoBehaviour
 
         simulationState =
             SimulationState.PlayerTurn;
+
+// Request exactly one decision for this new piece.
+        TetrisAgent agent = GetComponent<TetrisAgent>();
+
+        if (agent != null)
+        {
+            agent.RequestPlacementDecision();
+        }
     }
 
 

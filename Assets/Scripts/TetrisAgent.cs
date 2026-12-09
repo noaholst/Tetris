@@ -145,6 +145,7 @@ for (int i = 0; i < 7; i++)
 
     EndEpisode();
 }
+   /*
    public override void OnActionReceived(ActionBuffers actions)
 {
     int action = actions.DiscreteActions[0];
@@ -159,7 +160,25 @@ for (int i = 0; i < 7; i++)
                 survivalRewardPerSecond * elapsedSeconds
             );
         }
-    }
+    }*/
+   public override void OnActionReceived(ActionBuffers actions)
+   {
+       int targetColumn = actions.DiscreteActions[0];
+       int rotation = actions.DiscreteActions[1];
+
+       gameController.ApplyPlacementAction(targetColumn, rotation);
+   }
+   
+   public void RequestPlacementDecision()
+   {
+       if (gameController == null)
+           return;
+
+       if (gameController.IsPlayerTurn())
+       {
+           RequestDecision();
+       }
+   }
     
     public void RewardLinesCleared(int lines)
     {
