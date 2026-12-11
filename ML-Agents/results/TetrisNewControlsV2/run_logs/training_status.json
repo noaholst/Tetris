@@ -47,24 +47,6 @@
     "Dual Block V1": {
         "checkpoints": [
             {
-                "steps": 0,
-                "file_path": "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-0.onnx",
-                "reward": null,
-                "creation_time": 1796745206.2280858,
-                "auxillary_file_paths": [
-                    "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-0.pt"
-                ]
-            },
-            {
-                "steps": 370359,
-                "file_path": "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-370359.onnx",
-                "reward": -2.11944362619421,
-                "creation_time": 1796771283.9622386,
-                "auxillary_file_paths": [
-                    "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-370359.pt"
-                ]
-            },
-            {
                 "steps": 499978,
                 "file_path": "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-499978.onnx",
                 "reward": 3.1979132209505354,
@@ -81,15 +63,100 @@
                 "auxillary_file_paths": [
                     "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-706790.pt"
                 ]
+            },
+            {
+                "steps": 861218,
+                "file_path": "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-861218.onnx",
+                "reward": 3.1077863523515603,
+                "creation_time": 1796855559.2147925,
+                "auxillary_file_paths": [
+                    "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-861218.pt"
+                ]
+            },
+            {
+                "steps": 999990,
+                "file_path": "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-999990.onnx",
+                "reward": 3.779750442504883,
+                "creation_time": 1796858029.386293,
+                "auxillary_file_paths": [
+                    "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-999990.pt"
+                ]
+            },
+            {
+                "steps": 1072201,
+                "file_path": "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-1072201.onnx",
+                "reward": 3.1573664205414906,
+                "creation_time": 1796861075.5946615,
+                "auxillary_file_paths": [
+                    "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-1072201.pt"
+                ]
             }
         ],
         "final_checkpoint": {
-            "steps": 706790,
+            "steps": 1072201,
             "file_path": "results\\TetrisNewControlsV2\\Dual Block V1.onnx",
-            "reward": 5.916876316070557,
-            "creation_time": 1796785304.3296232,
+            "reward": 3.1573664205414906,
+            "creation_time": 1796861075.5946615,
             "auxillary_file_paths": [
-                "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-706790.pt"
+                "results\\TetrisNewControlsV2\\Dual Block V1\\Dual Block V1-1072201.pt"
+            ]
+        }
+    },
+    "Dual Block V2": {
+        "checkpoints": [
+            {
+                "steps": 0,
+                "file_path": "results\\TetrisNewControlsV2\\Dual Block V2\\Dual Block V2-0.onnx",
+                "reward": null,
+                "creation_time": 1796892432.39929,
+                "auxillary_file_paths": [
+                    "results\\TetrisNewControlsV2\\Dual Block V2\\Dual Block V2-0.pt"
+                ]
+            },
+            {
+                "steps": 279734,
+                "file_path": "results\\TetrisNewControlsV2\\Dual Block V2\\Dual Block V2-279734.onnx",
+                "reward": -2.509187251329422,
+                "creation_time": 1796905595.746176,
+                "auxillary_file_paths": [
+                    "results\\TetrisNewControlsV2\\Dual Block V2\\Dual Block V2-279734.pt"
+                ]
+            },
+            {
+                "steps": 481190,
+                "file_path": "results\\TetrisNewControlsV2\\Dual Block V2\\Dual Block V2-481190.onnx",
+                "reward": -1.8543747571798472,
+                "creation_time": 1796911804.082309,
+                "auxillary_file_paths": [
+                    "results\\TetrisNewControlsV2\\Dual Block V2\\Dual Block V2-481190.pt"
+                ]
+            },
+            {
+                "steps": 499998,
+                "file_path": "results\\TetrisNewControlsV2\\Dual Block V2\\Dual Block V2-499998.onnx",
+                "reward": -1.9899997876750097,
+                "creation_time": 1796911904.3933225,
+                "auxillary_file_paths": [
+                    "results\\TetrisNewControlsV2\\Dual Block V2\\Dual Block V2-499998.pt"
+                ]
+            },
+            {
+                "steps": 567488,
+                "file_path": "results\\TetrisNewControlsV2\\Dual Block V2\\Dual Block V2-567488.onnx",
+                "reward": -2.6992516061573317,
+                "creation_time": 1796912872.980296,
+                "auxillary_file_paths": [
+                    "results\\TetrisNewControlsV2\\Dual Block V2\\Dual Block V2-567488.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 567488,
+            "file_path": "results\\TetrisNewControlsV2\\Dual Block V2.onnx",
+            "reward": -2.6992516061573317,
+            "creation_time": 1796912872.980296,
+            "auxillary_file_paths": [
+                "results\\TetrisNewControlsV2\\Dual Block V2\\Dual Block V2-567488.pt"
             ]
         }
     }

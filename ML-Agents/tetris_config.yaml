@@ -1,6 +1,6 @@
 
 behaviors:
-  "Dual Block V1":
+  "Dual Block V3":
     trainer_type: ppo
     hyperparameters:
       batch_size: 64
@@ -19,6 +19,6 @@ behaviors:
       extrinsic:
         gamma: 0.99
         strength: 1.0
-    max_steps: 2500000
+    max_steps: 5000000
     time_horizon: 64
     summary_freq: 10000

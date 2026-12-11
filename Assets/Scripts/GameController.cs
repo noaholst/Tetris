@@ -41,10 +41,15 @@ public class GameController : MonoBehaviour
 
     [Tooltip("Duration of the line-clearing visual animation.")]
     [SerializeField]
-    private float lineClearDuration = 0.3f;
+    private float lineClearDuration = 0.0f;
 
     [Header("Board")]
     private float N = 20;
+    
+    [Header("Training / Visuals")]
+    [SerializeField] private bool showGhostBlocks = true;
+
+    private bool previousGhostBlockSetting;
 
     public Vector3 startPos = new Vector3();
 
@@ -100,6 +105,7 @@ public class GameController : MonoBehaviour
     public GhostBlock[] Ghosts;
 
     private int nextBlock;
+    private int currentBlockIndex = -1;
 
     public TetrisBlock nextBlockObject;
 
@@ -250,7 +256,33 @@ public class GameController : MonoBehaviour
         if (speakerButton != null)
             speakerButton.SetActive(false);
 
+        previousGhostBlockSetting = showGhostBlocks;
+        
         InitGame();
+    }
+    
+    private void UpdateGhostBlockVisibility()
+    {
+        if (showGhostBlocks == previousGhostBlockSetting)
+            return;
+
+        previousGhostBlockSetting = showGhostBlocks;
+
+        if (!showGhostBlocks)
+        {
+            if (ghostBlock != null)
+            {
+                ghostBlock.Destroy();
+                ghostBlock = null;
+            }
+        }
+        else
+        {
+            if (currBlock != null)
+            {
+                NewGhost();
+            }
+        }
     }
 
 
@@ -260,6 +292,7 @@ public class GameController : MonoBehaviour
 
     void FixedUpdate()
     {
+        UpdateGhostBlockVisibility();
         float fixedDeltaTime = Time.fixedDeltaTime;
 
         switch (simulationState)
@@ -760,125 +793,35 @@ public void ApplyPlacementAction(int targetColumn, int rotation)
     if (!CanAcceptAction())
         return;
 
-    if (rotation < 0 || rotation >= ROTATIONS_PER_PIECE)
-        return;
-
-    if (targetColumn < 0 || targetColumn >= Helper.WIDTH)
-        return;
-
     Vector3 originalPosition = currBlock.transform.position;
     Quaternion originalRotation = currBlock.transform.rotation;
 
-    // First, try the exact placement selected by the AI.
-    if (!TrySetPlacement(
+    bool valid = TrySetPlacement(
         targetColumn,
         rotation,
         originalPosition,
-        originalRotation))
+        originalRotation
+    );
+
+    if (!valid)
     {
-        // The selected position might be occupied or outside
-        // the board after rotation.
-        //
-        // Search for the nearest valid column using the
-        // same rotation.
+        Debug.LogError(
+            "Agent selected an invalid placement. " +
+            "Check the action masking implementation."
+        );
 
-        bool foundPlacement = false;
-
-        for (int offset = 1; offset < Helper.WIDTH; offset++)
-        {
-            int leftColumn = targetColumn - offset;
-            int rightColumn = targetColumn + offset;
-
-            if (leftColumn >= 0 &&
-                TrySetPlacement(
-                    leftColumn,
-                    rotation,
-                    originalPosition,
-                    originalRotation))
-            {
-                foundPlacement = true;
-                break;
-            }
-
-            if (rightColumn < Helper.WIDTH &&
-                TrySetPlacement(
-                    rightColumn,
-                    rotation,
-                    originalPosition,
-                    originalRotation))
-            {
-                foundPlacement = true;
-                break;
-            }
-        }
-        /*
-        if (!foundPlacement)
-        {
-            // No valid placement exists for this rotation.
-            // Restore the original piece and end the game.
-            currBlock.transform.position = originalPosition;
-            currBlock.transform.rotation = originalRotation;
-
-            GameOver();
-            return;
-        }*/
-        if (!foundPlacement)
-        {
-            // Try the remaining rotations.
-            for (int rotationOffset = 1;
-                 rotationOffset < ROTATIONS_PER_PIECE;
-                 rotationOffset++)
-            {
-                int alternativeRotation =
-                    (rotation + rotationOffset) % ROTATIONS_PER_PIECE;
-
-                for (int column = 0;
-                     column < Helper.WIDTH;
-                     column++)
-                {
-                    if (TrySetPlacement(
-                            column,
-                            alternativeRotation,
-                            originalPosition,
-                            originalRotation))
-                    {
-                        foundPlacement = true;
-                        break;
-                    }
-                }
-
-                if (foundPlacement)
-                    break;
-            }
-        }
-
-        if (!foundPlacement)
-        {
-            currBlock.transform.position = originalPosition;
-            currBlock.transform.rotation = originalRotation;
-
-            GameOver();
-            return;
-        }
-
-        // Small penalty for selecting an invalid placement.
-        TetrisAgent agent = GetComponent<TetrisAgent>();
-
-        if (agent != null)
-            agent.AddReward(-0.05f);
+        // This should never happen if action masking works.
+        GameOver();
+        return;
     }
 
-    // Update the ghost to match the final placement.
     if (ghostBlock != null)
     {
         ghostBlock.transform.rotation = currBlock.transform.rotation;
-
-        ghostBlock.transform.position = GhostPosition(
-            currBlock.transform.position
-        );
+        ghostBlock.transform.position =
+            GhostPosition(currBlock.transform.position);
     }
 
-    // Immediately drop and lock the piece.
     HardDrop();
 }
 
@@ -1722,8 +1665,11 @@ private bool TrySetPlacement(
         // Evaluate height and holes after the board has been compacted.
         TetrisAgent agent = GetComponent<TetrisAgent>();
         if (agent != null)
+        {
             agent.ResetRowProgressTracking();
             agent.EvaluateBoardQuality();
+        }
+            
     }
 
 
@@ -1764,11 +1710,13 @@ private bool TrySetPlacement(
             return;
         }
 
+        currentBlockIndex = nextBlock;
+
         currBlock =
             Instantiate(
-                Blocks[nextBlock],
+                Blocks[currentBlockIndex],
                 startPos,
-                Quaternion.identity
+                Quaternion.identity 
             );
 
         NewGhost();
@@ -1785,7 +1733,7 @@ private bool TrySetPlacement(
         // --------------------------------------------------------
         // Check game over.
         // --------------------------------------------------------
-
+        /*
         int checkY = 18;
         int checkX = 4;
 
@@ -1803,7 +1751,13 @@ private bool TrySetPlacement(
 
             return;
         }
-
+        */
+        if (!ValidMove(currBlock.transform))
+        {
+            gameOver = true;
+            GameOver();
+            return;
+        }
 
         // --------------------------------------------------------
         // Check stage completion.
@@ -1846,12 +1800,23 @@ private bool TrySetPlacement(
             ghostBlock = null;
         }
 
-        ghostBlock =
-            Instantiate(
-                Ghosts[nextBlock],
-                currBlock.transform.position,
-                Quaternion.identity
-            );
+        if (!showGhostBlocks)
+            return;
+
+        if (Ghosts == null ||
+            nextBlock < 0 ||
+            nextBlock >= Ghosts.Length ||
+            Ghosts[nextBlock] == null)
+        {
+            Debug.LogWarning("Missing GhostBlock prefab for current piece.");
+            return;
+        }
+
+        ghostBlock = Instantiate(
+            Ghosts[nextBlock],
+            currBlock.transform.position,
+            Quaternion.identity
+        );
     }
 
 
@@ -1859,24 +1824,77 @@ private bool TrySetPlacement(
     // GAME OVER
     // ============================================================
 
+
     private void GameOver()
     {
-        simulationState =
-            SimulationState.GameOver;
+        // Prevent duplicate game-over calls.
+        if (gameOver && simulationState == SimulationState.GameOver)
+            return;
 
+        gameOver = true;
+
+        simulationState = SimulationState.GameOver;
+
+        Block[] allBlocks = FindObjectsOfType<Block>(true);
+
+        foreach (Block block in allBlocks)
+        {
+            if (block != null)
+                Destroy(block.gameObject);
+        }
+
+        // Destroy the complete falling piece, preview piece and ghost piece.
+        TetrisBlock[] allPieces = FindObjectsOfType<TetrisBlock>(true);
+
+        foreach (TetrisBlock piece in allPieces)
+        {
+            if (piece != null)
+                Destroy(piece.gameObject);
+        }
+
+        GhostBlock[] allGhosts = FindObjectsOfType<GhostBlock>(true);
+
+        foreach (GhostBlock ghost in allGhosts)
+        {
+            if (ghost != null)
+                Destroy(ghost.gameObject);
+        }
+
+        // Clear references.
+        Array.Clear(grid, 0, grid.Length);
+        currBlock = null;
+        nextBlockObject = null;
+        ghostBlock = null;
+
+
+        // Destroy the currently falling block.
+        if (currBlock != null)
+        {
+            currBlock.Destroy();
+            currBlock = null;
+        }
+
+        // Destroy the ghost block.
         if (ghostBlock != null)
         {
             ghostBlock.Destroy();
             ghostBlock = null;
         }
 
+        // Destroy the next-block preview.
+        if (nextBlockObject != null)
+        {
+            nextBlockObject.Destroy();
+            nextBlockObject = null;
+        }
+
+        // Display game-over UI.
         if (infoText != null)
         {
             infoText.SetActive(true);
 
             TextMeshProUGUI text =
-                infoText
-                    .GetComponent<TextMeshProUGUI>();
+                infoText.GetComponent<TextMeshProUGUI>();
 
             if (text != null)
                 text.text = "GAME OVER";
@@ -1890,14 +1908,15 @@ private bool TrySetPlacement(
 
         UpdateUI();
 
-    // Notify the ML-Agents agent that the game has ended.
-    TetrisAgent agent = GetComponent<TetrisAgent>();
+        // Notify the ML-Agents agent that the game has ended.
+        TetrisAgent agent = GetComponent<TetrisAgent>();
 
-    if (agent != null)
-    {
-        agent.NotifyGameOver();
+        if (agent != null)
+        {
+            agent.NotifyGameOver();
+        }
     }
-    }
+
 
 
     // ============================================================
@@ -2229,7 +2248,36 @@ private bool TrySetPlacement(
     {
         return availableBlockIndices.Count;
     }
+    
+    public int GetCurrentBlockObservationIndex()
+    {
+        return currentBlockIndex;
+    }
+    
+    public bool IsPlacementValid(int targetColumn, int rotation)
+    {
+        if (currBlock == null)
+            return false;
+
+        Vector3 originalPosition = currBlock.transform.position;
+        Quaternion originalRotation = currBlock.transform.rotation;
+
+        bool valid = TrySetPlacement(
+            targetColumn,
+            rotation,
+            originalPosition,
+            originalRotation
+        );
+
+        // Restore the original piece position.
+        currBlock.transform.position = originalPosition;
+        currBlock.transform.rotation = originalRotation;
+
+        return valid;
+    }
 }
+
+
 
 
 // ================================================================
@@ -2248,4 +2296,6 @@ public class GameOverException : Exception
         : base(message)
     {
     }
+    
+    
 }

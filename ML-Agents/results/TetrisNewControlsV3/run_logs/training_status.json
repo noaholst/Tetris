@@ -1,0 +1,29 @@
+{
+    "Dual Block V2": {
+        "checkpoints": [
+            {
+                "steps": 72328,
+                "file_path": "results\\TetrisNewControlsV3\\Dual Block V2\\Dual Block V2-72328.onnx",
+                "reward": -5.350624743928301,
+                "creation_time": 1796862111.601056,
+                "auxillary_file_paths": [
+                    "results\\TetrisNewControlsV3\\Dual Block V2\\Dual Block V2-72328.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 72328,
+            "file_path": "results\\TetrisNewControlsV3\\Dual Block V2.onnx",
+            "reward": -5.350624743928301,
+            "creation_time": 1796862111.601056,
+            "auxillary_file_paths": [
+                "results\\TetrisNewControlsV3\\Dual Block V2\\Dual Block V2-72328.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

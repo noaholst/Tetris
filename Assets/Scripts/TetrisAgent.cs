@@ -125,6 +125,15 @@ public class TetrisAgent : Agent
             sensor.AddObservation(0f);
         }
     }
+    int currentPieceIndex =
+        gameController.GetCurrentBlockObservationIndex();
+
+    for (int i = 0; i < 7; i++)
+    {
+        sensor.AddObservation(
+            currentPieceIndex == i ? 1f : 0f
+        );
+    }
 /*
     // 4. Next piece identity: one-hot observations.
    // 4. Next piece identity: 7 one-hot observations.
@@ -163,10 +172,15 @@ for (int i = 0; i < 7; i++)
     }*/
    public override void OnActionReceived(ActionBuffers actions)
    {
-       int targetColumn = actions.DiscreteActions[0];
-       int rotation = actions.DiscreteActions[1];
+       int action = actions.DiscreteActions[0];
 
-       gameController.ApplyPlacementAction(targetColumn, rotation);
+       int targetColumn = action % Helper.WIDTH;
+       int rotation = action / Helper.WIDTH;
+
+       gameController.ApplyPlacementAction(
+           targetColumn,
+           rotation
+       );
    }
    
    public void RequestPlacementDecision()
@@ -391,4 +405,60 @@ for (int i = 0; i < 7; i++)
 
         previousRowProgress = currentProgress;
     }
+    
+    
+    public override void WriteDiscreteActionMask(
+        Unity.MLAgents.Actuators.IDiscreteActionMask actionMask)
+    {
+        if (gameController == null)
+            return;
+
+        // Do not mask actions while the game is spawning a piece
+        // or when no active piece exists.
+        if (!gameController.IsPlayerTurn() ||
+            gameController.GetCurrentBlock() == null)
+        {
+            return;
+        }
+
+        bool[] validActions = new bool[32];
+        int validCount = 0;
+
+        for (int rotation = 0; rotation < 4; rotation++)
+        {
+            for (int column = 0; column < Helper.WIDTH; column++)
+            {
+                int action = rotation * Helper.WIDTH + column;
+
+                bool valid = gameController.IsPlacementValid(
+                    column,
+                    rotation
+                );
+
+                validActions[action] = valid;
+
+                if (valid)
+                    validCount++;
+            }
+        }
+
+        // Diagnostic: never send an entirely masked branch.
+        if (validCount == 0)
+        {
+            Debug.LogError(
+                "[TetrisAgent] No valid placements found. " +
+                "Check the spawn position and placement validation."
+            );
+
+            return;
+        }
+
+        // Apply the mask only after all placements have been checked.
+        for (int action = 0; action < 32; action++)
+        {
+            if (!validActions[action])
+                actionMask.SetActionEnabled(0, action, false);
+        }
+    }
+
 }

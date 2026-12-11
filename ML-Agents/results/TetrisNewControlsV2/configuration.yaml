@@ -1,6 +1,6 @@
 default_settings: null
 behaviors:
-  Dual Block V1:
+  Dual Block V2:
     trainer_type: ppo
     hyperparameters:
       batch_size: 64
@@ -38,7 +38,7 @@ behaviors:
     init_path: null
     keep_checkpoints: 5
     even_checkpoints: false
-    max_steps: 2500000
+    max_steps: 5000000
     time_horizon: 64
     summary_freq: 10000
     threaded: false
