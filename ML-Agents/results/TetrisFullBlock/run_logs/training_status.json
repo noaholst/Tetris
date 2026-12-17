@@ -1,0 +1,65 @@
+{
+    "FullBlock": {
+        "checkpoints": [
+            {
+                "steps": 20999947,
+                "file_path": "results\\TetrisFullBlock\\FullBlock\\FullBlock-20999947.onnx",
+                "reward": 23.662500947713852,
+                "creation_time": 1797516699.3707998,
+                "auxillary_file_paths": [
+                    "results\\TetrisFullBlock\\FullBlock\\FullBlock-20999947.pt"
+                ]
+            },
+            {
+                "steps": 21499955,
+                "file_path": "results\\TetrisFullBlock\\FullBlock\\FullBlock-21499955.onnx",
+                "reward": 4.502083420753479,
+                "creation_time": 1797517781.6766903,
+                "auxillary_file_paths": [
+                    "results\\TetrisFullBlock\\FullBlock\\FullBlock-21499955.pt"
+                ]
+            },
+            {
+                "steps": 21999985,
+                "file_path": "results\\TetrisFullBlock\\FullBlock\\FullBlock-21999985.onnx",
+                "reward": 15.884782982909162,
+                "creation_time": 1797518856.076596,
+                "auxillary_file_paths": [
+                    "results\\TetrisFullBlock\\FullBlock\\FullBlock-21999985.pt"
+                ]
+            },
+            {
+                "steps": 22499944,
+                "file_path": "results\\TetrisFullBlock\\FullBlock\\FullBlock-22499944.onnx",
+                "reward": 23.570833603541057,
+                "creation_time": 1797519937.0830016,
+                "auxillary_file_paths": [
+                    "results\\TetrisFullBlock\\FullBlock\\FullBlock-22499944.pt"
+                ]
+            },
+            {
+                "steps": 22915284,
+                "file_path": "results\\TetrisFullBlock\\FullBlock\\FullBlock-22915284.onnx",
+                "reward": 20.289582735962338,
+                "creation_time": 1797520810.6603506,
+                "auxillary_file_paths": [
+                    "results\\TetrisFullBlock\\FullBlock\\FullBlock-22915284.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 22915284,
+            "file_path": "results\\TetrisFullBlock\\FullBlock.onnx",
+            "reward": 20.289582735962338,
+            "creation_time": 1797520810.6603506,
+            "auxillary_file_paths": [
+                "results\\TetrisFullBlock\\FullBlock\\FullBlock-22915284.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

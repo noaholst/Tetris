@@ -293,6 +293,12 @@ public class GameController : MonoBehaviour
     void FixedUpdate()
     {
         UpdateGhostBlockVisibility();
+        if (!isPaused && !gameOver && !gameClear &&
+            simulationState != SimulationState.Initializing)
+        {
+            playTime += Time.fixedDeltaTime;
+            UpdateTimeUI();
+        }
         float fixedDeltaTime = Time.fixedDeltaTime;
 
         switch (simulationState)
@@ -719,8 +725,7 @@ public class GameController : MonoBehaviour
         ProcessKeyboardInput();
 
         ProcessFalling(fixedDeltaTime);
-
-        playTime += fixedDeltaTime;
+        
         // Award survival reward while actively playing.
         TetrisAgent agent = GetComponent<TetrisAgent>();
 
@@ -729,8 +734,7 @@ public class GameController : MonoBehaviour
             //agent.RewardSurvivalTime(fixedDeltaTime);
         }   
         UpdateLevel();
-
-        UpdateTimeUI();
+        
         GhostBlockImgUpdate();
         InfoUpdate();
     }
@@ -1416,7 +1420,7 @@ private bool TrySetPlacement(
             );
 
         linesDeleted += lineCount;
-
+        InfoUpdate();
         EndTurn();
     }
 

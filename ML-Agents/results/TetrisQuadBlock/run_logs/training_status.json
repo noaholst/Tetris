@@ -1,0 +1,65 @@
+{
+    "QuadBlock": {
+        "checkpoints": [
+            {
+                "steps": 14499936,
+                "file_path": "results\\TetrisQuadBlock\\QuadBlock\\QuadBlock-14499936.onnx",
+                "reward": null,
+                "creation_time": 1797370207.2855873,
+                "auxillary_file_paths": [
+                    "results\\TetrisQuadBlock\\QuadBlock\\QuadBlock-14499936.pt"
+                ]
+            },
+            {
+                "steps": 14999991,
+                "file_path": "results\\TetrisQuadBlock\\QuadBlock\\QuadBlock-14999991.onnx",
+                "reward": null,
+                "creation_time": 1797374963.6325097,
+                "auxillary_file_paths": [
+                    "results\\TetrisQuadBlock\\QuadBlock\\QuadBlock-14999991.pt"
+                ]
+            },
+            {
+                "steps": 15499951,
+                "file_path": "results\\TetrisQuadBlock\\QuadBlock\\QuadBlock-15499951.onnx",
+                "reward": null,
+                "creation_time": 1797379509.3478487,
+                "auxillary_file_paths": [
+                    "results\\TetrisQuadBlock\\QuadBlock\\QuadBlock-15499951.pt"
+                ]
+            },
+            {
+                "steps": 15999984,
+                "file_path": "results\\TetrisQuadBlock\\QuadBlock\\QuadBlock-15999984.onnx",
+                "reward": null,
+                "creation_time": 1797384565.5582488,
+                "auxillary_file_paths": [
+                    "results\\TetrisQuadBlock\\QuadBlock\\QuadBlock-15999984.pt"
+                ]
+            },
+            {
+                "steps": 16071936,
+                "file_path": "results\\TetrisQuadBlock\\QuadBlock\\QuadBlock-16071936.onnx",
+                "reward": null,
+                "creation_time": 1797385151.6637225,
+                "auxillary_file_paths": [
+                    "results\\TetrisQuadBlock\\QuadBlock\\QuadBlock-16071936.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 16071936,
+            "file_path": "results\\TetrisQuadBlock\\QuadBlock.onnx",
+            "reward": null,
+            "creation_time": 1797385151.6637225,
+            "auxillary_file_paths": [
+                "results\\TetrisQuadBlock\\QuadBlock\\QuadBlock-16071936.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

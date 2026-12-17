@@ -1,0 +1,65 @@
+{
+    "Dual Block V4": {
+        "checkpoints": [
+            {
+                "steps": 1999939,
+                "file_path": "results\\TetrisDualBlock2\\Dual Block V4\\Dual Block V4-1999939.onnx",
+                "reward": null,
+                "creation_time": 1797267752.6785283,
+                "auxillary_file_paths": [
+                    "results\\TetrisDualBlock2\\Dual Block V4\\Dual Block V4-1999939.pt"
+                ]
+            },
+            {
+                "steps": 2499950,
+                "file_path": "results\\TetrisDualBlock2\\Dual Block V4\\Dual Block V4-2499950.onnx",
+                "reward": null,
+                "creation_time": 1797269568.490376,
+                "auxillary_file_paths": [
+                    "results\\TetrisDualBlock2\\Dual Block V4\\Dual Block V4-2499950.pt"
+                ]
+            },
+            {
+                "steps": 2999960,
+                "file_path": "results\\TetrisDualBlock2\\Dual Block V4\\Dual Block V4-2999960.onnx",
+                "reward": null,
+                "creation_time": 1797271968.9574285,
+                "auxillary_file_paths": [
+                    "results\\TetrisDualBlock2\\Dual Block V4\\Dual Block V4-2999960.pt"
+                ]
+            },
+            {
+                "steps": 3499993,
+                "file_path": "results\\TetrisDualBlock2\\Dual Block V4\\Dual Block V4-3499993.onnx",
+                "reward": null,
+                "creation_time": 1797275007.1406043,
+                "auxillary_file_paths": [
+                    "results\\TetrisDualBlock2\\Dual Block V4\\Dual Block V4-3499993.pt"
+                ]
+            },
+            {
+                "steps": 3923312,
+                "file_path": "results\\TetrisDualBlock2\\Dual Block V4\\Dual Block V4-3923312.onnx",
+                "reward": null,
+                "creation_time": 1797277471.6652732,
+                "auxillary_file_paths": [
+                    "results\\TetrisDualBlock2\\Dual Block V4\\Dual Block V4-3923312.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 3923312,
+            "file_path": "results\\TetrisDualBlock2\\Dual Block V4.onnx",
+            "reward": null,
+            "creation_time": 1797277471.6652732,
+            "auxillary_file_paths": [
+                "results\\TetrisDualBlock2\\Dual Block V4\\Dual Block V4-3923312.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

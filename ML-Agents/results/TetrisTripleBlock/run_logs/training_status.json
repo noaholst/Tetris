@@ -1,0 +1,65 @@
+{
+    "TripleBlock": {
+        "checkpoints": [
+            {
+                "steps": 4499987,
+                "file_path": "results\\TetrisTripleBlock\\TripleBlock\\TripleBlock-4499987.onnx",
+                "reward": 690.9937541484833,
+                "creation_time": 1797289859.0092413,
+                "auxillary_file_paths": [
+                    "results\\TetrisTripleBlock\\TripleBlock\\TripleBlock-4499987.pt"
+                ]
+            },
+            {
+                "steps": 4999974,
+                "file_path": "results\\TetrisTripleBlock\\TripleBlock\\TripleBlock-4999974.onnx",
+                "reward": 72.63085909932852,
+                "creation_time": 1797291074.0771427,
+                "auxillary_file_paths": [
+                    "results\\TetrisTripleBlock\\TripleBlock\\TripleBlock-4999974.pt"
+                ]
+            },
+            {
+                "steps": 5499960,
+                "file_path": "results\\TetrisTripleBlock\\TripleBlock\\TripleBlock-5499960.onnx",
+                "reward": null,
+                "creation_time": 1797292275.6410403,
+                "auxillary_file_paths": [
+                    "results\\TetrisTripleBlock\\TripleBlock\\TripleBlock-5499960.pt"
+                ]
+            },
+            {
+                "steps": 5999948,
+                "file_path": "results\\TetrisTripleBlock\\TripleBlock\\TripleBlock-5999948.onnx",
+                "reward": 862.4531288146973,
+                "creation_time": 1797294136.476563,
+                "auxillary_file_paths": [
+                    "results\\TetrisTripleBlock\\TripleBlock\\TripleBlock-5999948.pt"
+                ]
+            },
+            {
+                "steps": 6329954,
+                "file_path": "results\\TetrisTripleBlock\\TripleBlock\\TripleBlock-6329954.onnx",
+                "reward": 465.14583079020184,
+                "creation_time": 1797295352.467374,
+                "auxillary_file_paths": [
+                    "results\\TetrisTripleBlock\\TripleBlock\\TripleBlock-6329954.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 6329954,
+            "file_path": "results\\TetrisTripleBlock\\TripleBlock.onnx",
+            "reward": 465.14583079020184,
+            "creation_time": 1797295352.467374,
+            "auxillary_file_paths": [
+                "results\\TetrisTripleBlock\\TripleBlock\\TripleBlock-6329954.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

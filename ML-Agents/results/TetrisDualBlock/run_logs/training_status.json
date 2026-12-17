@@ -2,58 +2,58 @@
     "Dual Block V3": {
         "checkpoints": [
             {
-                "steps": 499991,
-                "file_path": "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-499991.onnx",
-                "reward": 0.20530367749077932,
-                "creation_time": 1796943216.3262696,
+                "steps": 8499977,
+                "file_path": "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-8499977.onnx",
+                "reward": 10.176932739489006,
+                "creation_time": 1797247485.2774572,
                 "auxillary_file_paths": [
-                    "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-499991.pt"
+                    "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-8499977.pt"
                 ]
             },
             {
-                "steps": 842009,
-                "file_path": "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-842009.onnx",
-                "reward": 0.46094342672599936,
-                "creation_time": 1796961355.9513533,
+                "steps": 8999989,
+                "file_path": "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-8999989.onnx",
+                "reward": 10.097721268148984,
+                "creation_time": 1797248645.8120947,
                 "auxillary_file_paths": [
-                    "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-842009.pt"
+                    "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-8999989.pt"
                 ]
             },
             {
-                "steps": 847735,
-                "file_path": "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-847735.onnx",
-                "reward": 0.5337629982580742,
-                "creation_time": 1796979230.4597452,
+                "steps": 9499978,
+                "file_path": "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-9499978.onnx",
+                "reward": 9.992271306563397,
+                "creation_time": 1797250017.9591124,
                 "auxillary_file_paths": [
-                    "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-847735.pt"
+                    "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-9499978.pt"
                 ]
             },
             {
-                "steps": 885746,
-                "file_path": "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-885746.onnx",
-                "reward": 6.468989607165842,
-                "creation_time": 1796979984.1283224,
+                "steps": 9999999,
+                "file_path": "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-9999999.onnx",
+                "reward": 9.960605652101579,
+                "creation_time": 1797251367.4737425,
                 "auxillary_file_paths": [
-                    "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-885746.pt"
+                    "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-9999999.pt"
                 ]
             },
             {
-                "steps": 896945,
-                "file_path": "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-896945.onnx",
-                "reward": 3.836554026603699,
-                "creation_time": 1796981922.6685574,
+                "steps": 10000033,
+                "file_path": "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-10000033.onnx",
+                "reward": 9.943516433238983,
+                "creation_time": 1797251367.497757,
                 "auxillary_file_paths": [
-                    "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-896945.pt"
+                    "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-10000033.pt"
                 ]
             }
         ],
         "final_checkpoint": {
-            "steps": 896945,
+            "steps": 10000033,
             "file_path": "results\\TetrisDualBlock\\Dual Block V3.onnx",
-            "reward": 3.836554026603699,
-            "creation_time": 1796981922.6685574,
+            "reward": 9.943516433238983,
+            "creation_time": 1797251367.497757,
             "auxillary_file_paths": [
-                "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-896945.pt"
+                "results\\TetrisDualBlock\\Dual Block V3\\Dual Block V3-10000033.pt"
             ]
         }
     },
